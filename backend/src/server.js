@@ -20,7 +20,8 @@ app.use(express.json({ limit: "20kb" }));
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok", database: mongoose.connection.readyState === 1 ? "connected" : "disconnected" });
 });
-app.use("/api/pages", pagesRouter);
+// app.use("/api/pages", pagesRouter);
+app.use(["/api/pages", "/pages"], pagesRouter);
 app.use("/api/chat", chatRouter);
 app.use("/api", submissionsRouter);
 app.use(notFoundHandler);
